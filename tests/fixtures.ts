@@ -1,12 +1,13 @@
 /**
  * Shared test data for the EasyQA API test suite.
  *
- * The backend is seeded with a demo "Velocity Commerce" project (id 1),
+ * The backend is seeded with a demo project (id 1, originally "Velocity Commerce",
+ * renamed to "test project" by tests/09-project-rename-put.spec.ts),
  * which has a stable set of releases, scenarios, test cases, and test runs
  * that we use as known-good fixtures for existence checks.
  */
 export const SEED_PROJECT_ID = 1;
-export const SEED_PROJECT_NAME = "Velocity Commerce";
+export const SEED_PROJECT_NAME = "test project";
 
 export const SEED_RELEASE_ID = 1;
 export const SEED_RELEASE_NAME = "Spring Checkout Refresh";

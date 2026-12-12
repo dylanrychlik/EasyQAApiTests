@@ -7,7 +7,7 @@ and a browser test verifies the Sentence builder project can be opened:
 - **App** — Sentence Builder page availability, backend health, and dashboard aggregate endpoint
 - **Projects** — `GET /api/projects/:id`
 - **Releases** — nested under project details, plus create/cleanup
-- **Test scenarios & test cases** — `GET /api/scenarios`, `GET /api/scenarios/:id/test-cases`
+- **Test scenarios & test cases** — `GET`/`PUT /api/scenarios`, `GET /api/scenarios/:id/test-cases`
 - **Test runs** — nested under project details, plus `GET /api/test-runs/:id/results`
 
 ## Setup
@@ -48,3 +48,8 @@ npm run report
 | `tests/05-test-runs.spec.ts` | Test run existence and run results |
 | `tests/06-sentence-builder-ui.spec.ts` | Opens the Sentence builder project in the browser |
 | `tests/07-sentence-builder-test-cases.spec.ts` | Confirms the Sentence builder project has at least 10,000 test cases |
+| `tests/08-sentence-builder-scenario-put.spec.ts` | Updates the Sentence builder scenario date with `PUT` |
+| `tests/09-project-rename-put.spec.ts` | Renames the seeded project (id 1) to "test project" with `PUT` (skipped: project deleted) |
+| `tests/10-project-delete.spec.ts` | Deletes the seeded project (id 1) with `DELETE` |
+
+Specs 02–05 and 09 are skipped because they depend on the seeded project, which spec 10 deleted.

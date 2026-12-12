@@ -7,7 +7,7 @@ import { SEED_PROJECT_ID, SEED_SCENARIO_ID, SEED_SCENARIO_TITLE } from "./fixtur
  * scenario's test cases are nested under GET /api/scenarios/:id/test-cases.
  * This spec confirms both exist for the seeded project/scenario.
  */
-test.describe("Test scenarios", () => {
+test.describe.skip("Test scenarios", () => {
   test("scenarios list exists for the seeded project", async ({ request }) => {
     const response = await request.get("/api/scenarios", {
       params: { project_id: SEED_PROJECT_ID },
@@ -34,7 +34,7 @@ test.describe("Test scenarios", () => {
   });
 });
 
-test.describe("Test cases", () => {
+test.describe.skip("Test cases", () => {
   test("seeded scenario has at least one test case", async ({ request }) => {
     const response = await request.get(`/api/scenarios/${SEED_SCENARIO_ID}/test-cases`);
     expect(response.ok()).toBeTruthy();

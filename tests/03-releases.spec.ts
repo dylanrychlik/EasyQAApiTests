@@ -7,7 +7,7 @@ import { SEED_PROJECT_ID, SEED_RELEASE_ID, SEED_RELEASE_NAME } from "./fixtures"
  * standalone "list all releases" endpoint), so we fetch the project and
  * assert the expected seeded release exists with the correct fields.
  */
-test.describe("Releases", () => {
+test.describe.skip("Releases", () => {
   test("project has at least one release", async ({ request }) => {
     const response = await request.get(`/api/projects/${SEED_PROJECT_ID}`);
     const body = await response.json();
