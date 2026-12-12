@@ -7,6 +7,15 @@ import { expect, test } from "@playwright/test";
  * with the expected top-level shape.
  */
 test.describe("App backend", () => {
+  test("Sentence Builder app is served at the configured base URL", async ({ request }) => {
+    const response = await request.get("/");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("text/html");
+
+    const html = await response.text();
+    expect(html).toContain('<div id="root"></div>');
+  });
+
   test("health endpoint reports ok", async ({ request }) => {
     const response = await request.get("/api/health");
     expect(response.status()).toBe(200);

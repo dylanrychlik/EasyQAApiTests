@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
 /**
- * Playwright config for API-only testing against the EasyQA backend.
+ * Playwright config for API and browser testing against the EasyQA app.
  * Base URL can be overridden with the EASYQA_BASE_URL env var, e.g. to
  * point at a local dev server: EASYQA_BASE_URL=http://localhost:4000 npx playwright test
  */
